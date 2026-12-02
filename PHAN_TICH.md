@@ -35,15 +35,16 @@
   - Gặp `LZ7T4R2C` -> đếm được `1` lần -> không lấy.
   - Sắp xếp tăng dần theo mã -> `[("LZ3M9P0B", 2), ("LZ8K2Q1A", 3)]`.
 - **Mã giả**:
-  seen = [], result = []
-  for v in vouchers:
-  if v.code not in seen:
-  seen.append(v.code)
-  cnt = count v.code in vouchers
-  if cnt >= 2:
-  result.append((v.code, cnt))
-  sort result by code ascending
-  return result
+
+      seen = [], result = []
+        for v in vouchers:
+            if v.code not in seen:
+                seen.append(v.code)
+                cnt = count v.code in vouchers
+                if cnt >= 2:
+                    result.append((v.code, cnt))
+        sort result by code ascending
+        return result
 
 ### Giải pháp 2: Sắp xếp danh sách mã rồi đếm cụm liền kề
 
@@ -56,23 +57,24 @@
   - Cụm `"LZ8K2Q1A"`: xuất hiện `3` lần -> ghi nhận `("LZ8K2Q1A", 3)`.
   - Kết quả trả về: `[("LZ3M9P0B", 2), ("LZ8K2Q1A", 3)]`.
 - **Mã giả**:
-  nếu vouchers rỗng:
-  trả về []
-  sorted_codes = sắp xếp tăng dần danh sách mã của vouchers
-  duplicates = []
-  current_code = sorted_codes[0]
-  current_count = 1
-  với i chạy từ 1 đến len(sorted_codes) - 1:
-  nếu sorted_codes[i] == current_code:
-  current_count += 1
-  ngược lại:
-  nếu current_count >= 2:
-  thêm (current_code, current_count) vào duplicates
-  current_code = sorted_codes[i]
-  current_count = 1
-  nếu current_count >= 2:
-  thêm (current_code, current_count) vào duplicates
-  trả về duplicates
+
+      nếu vouchers rỗng:
+            trả về []
+        sorted_codes = sắp xếp tăng dần danh sách mã của vouchers
+        duplicates = []
+        current_code = sorted_codes[0]
+        current_count = 1
+        với i chạy từ 1 đến len(sorted_codes) - 1:
+            nếu sorted_codes[i] == current_code:
+                current_count += 1
+            ngược lại:
+                nếu current_count >= 2:
+                    thêm (current_code, current_count) vào duplicates
+                current_code = sorted_codes[i]
+                current_count = 1
+        nếu current_count >= 2:
+            thêm (current_code, current_count) vào duplicates
+        trả về duplicates
 
 ## 4. So sánh
 
